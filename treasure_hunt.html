@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ratio Treasure Hunt</title>
+<style>
+  body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background-image: url('https://i.ibb.co/Yy0bV0D/pirate-map-bg.jpg');
+    background-size: cover;
+    color: #3e2f0b;
+    text-align: center;
+    padding: 50px;
+  }
+  h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+    color: #a0522d;
+    text-shadow: 2px 2px #fff;
+  }
+  .clue {
+    display: none;
+    background-color: rgba(255,255,224,0.85);
+    padding: 20px;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 600px;
+    box-shadow: 2px 2px 10px #888;
+  }
+  input[type="text"] {
+    padding: 5px;
+    font-size: 16px;
+    width: 150px;
+  }
+  button {
+    padding: 5px 10px;
+    font-size: 16px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+  }
+  #treasure {
+    display: none;
+    font-size: 28px;
+    color: green;
+    margin-top: 30px;
+    animation: bounce 1s infinite alternate;
+  }
+  @keyframes bounce {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-20px); }
+  }
+</style>
+</head>
+<body>
+
+<h1>🏴‍☠️ Ratio Treasure Hunt 🏴‍☠️</h1>
+<p>Solve the ratio puzzles to find the hidden treasure on the pirate map!</p>
+
+<!-- Clues 1-10 -->
+<div id="clue1" class="clue" style="display:block;">
+  <p>Clue 1: The pirate has 12 gold coins and 8 silver coins. What is the ratio of gold to silver coins? (Format: a:b)</p>
+  <input type="text" id="answer1" placeholder="e.g. 3:2">
+  <button onclick="checkClue(1, '3:2')">Submit</button>
+</div>
+
+<div id="clue2" class="clue">
+  <p>Clue 2: On the treasure map, red and blue stones are in a ratio of 3:2. If there are 18 red stones, how many blue stones?</p>
+  <input type="text" id="answer2" placeholder="Answer">
+  <button onclick="checkClue(2, '12')">Submit</button>
+</div>
+
+<div id="clue3" class="clue">
+  <p>Clue 3: A chest contains 9 rubies and 6 emeralds. Ratio of rubies to emeralds?</p>
+  <input type="text" id="answer3" placeholder="e.g. 3:2">
+  <button onclick="checkClue(3, '3:2')">Submit</button>
+</div>
+
+<div id="clue4" class="clue">
+  <p>Clue 4: Pirate hats to swords ratio is 5:3. If there are 20 hats, how many swords?</p>
+  <input type="text" id="answer4" placeholder="Answer">
+  <button onclick="checkClue(4, '12')">Submit</button>
+</div>
+
+<div id="clue5" class="clue">
+  <p>Clue 5: The rations are in ratio 7:2 (bread:water). If there are 14 bread loaves, how many water bottles?</p>
+  <input type="text" id="answer5" placeholder="Answer">
+  <button onclick="checkClue(5, '4')">Submit</button>
+</div>
+
+<div id="clue6" class="clue">
+  <p>Clue 6: The pirate ship has 16 cannons and 8 lifeboats. Ratio of cannons to lifeboats?</p>
+  <input type="text" id="answer6" placeholder="e.g. 2:1">
+  <button onclick="checkClue(6, '2:1')">Submit</button>
+</div>
+
+<div id="clue7" class="clue">
+  <p>Clue 7: Pirate flags to anchors ratio is 4:5. If there are 20 flags, how many anchors?</p>
+  <input type="text" id="answer7" placeholder="Answer">
+  <button onclick="checkClue(7, '25')">Submit</button>
+</div>
+
+<div id="clue8" class="clue">
+  <p>Clue 8: Treasure chests and keys ratio is 6:1. If there are 12 chests, how many keys?</p>
+  <input type="text" id="answer8" placeholder="Answer">
+  <button onclick="checkClue(8, '2')">Submit</button>
+</div>
+
+<div id="clue9" class="clue">
+  <p>Clue 9: Gold coins to silver coins ratio is 7:3. If there are 21 gold coins, how many silver coins?</p>
+  <input type="text" id="answer9" placeholder="Answer">
+  <button onclick="checkClue(9, '9')">Submit</button>
+</div>
+
+<div id="clue10" class="clue">
+  <p>Clue 10: The final clue! The hidden treasure is in a chest with rubies and diamonds in ratio 2:5. If there are 4 rubies, how many diamonds?</p>
+  <input type="text" id="answer10" placeholder="Answer">
+  <button onclick="checkClue(10, '10')">Submit</button>
+</div>
+
+<div id="treasure">
+  <p>🎉 Congratulations! You found the hidden treasure! 🎉</p>
+  <img src="https://i.ibb.co/vBq3Wsf/treasure-chest.png" alt="Treasure Chest" width="200">
+</div>
+
+<script>
+function checkClue(clueNum, correctAnswer) {
+  let userAnswer = document.getElementById('answer' + clueNum).value.trim();
+  if(userAnswer === correctAnswer) {
+    document.getElementById('clue' + clueNum).style.display = 'none';
+    let nextClue = document.getElementById('clue' + (clueNum + 1));
+    if(nextClue) {
+      nextClue.style.display = 'block';
+    } else {
+      document.getElementById('treasure').style.display = 'block';
+    }
+  } else {
+    alert('Oops! Try again.');
+  }
+}
+</script>
+
+</body>
+</html>
